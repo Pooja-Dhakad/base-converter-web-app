@@ -1,0 +1,197 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base Converter</title>
+
+<style>
+
+/* Body */
+body{
+    margin:0;
+    padding:0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Glass Container */
+.converter-box{
+    background: rgba(255,255,255,0.08);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding:35px;
+    border-radius:18px;
+    width:360px;
+    text-align:center;
+    box-shadow:0 8px 32px rgba(0,0,0,0.4);
+}
+
+/* ADD THIS */
+select option{
+    background:#203a43;
+    color:#ffffff;
+}
+
+
+/* Heading */
+.converter-box p{
+    font-size:26px;
+    font-weight:600;
+    margin-bottom:25px;
+    color:#00f5d4;
+    letter-spacing:1px;
+}
+
+/* Labels */
+label{
+    color:#ffffff;
+    font-size:14px;
+    font-weight:500;
+    display:block;
+    text-align:left;
+    margin-bottom:5px;
+}
+
+/* Inputs */
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:18px;
+    border-radius:10px;
+    border:none;
+    font-size:15px;
+    background: rgba(255,255,255,0.12);
+    color:white;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus{
+    background: rgba(0,245,212,0.15);
+    box-shadow:0 0 8px #00f5d4;
+}
+
+/* Select */
+select{
+    width:100%;
+    padding:12px;
+    margin-bottom:18px;
+    border-radius:10px;
+    border:none;
+    font-size:15px;
+    background: rgba(255,255,255,0.12);
+    color:white;
+    outline:none;
+    cursor:pointer;
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:600;
+    color:#002b36;
+    background: linear-gradient(135deg, #00f5d4, #00bbf9);
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 5px 20px rgba(0,245,212,0.5);
+}
+
+/* Result */
+#res{
+    background: rgba(0,245,212,0.1);
+    color:#00f5d4;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="converter-box">
+
+    <p>Base Conversion</p>
+
+    <label>Number :</label>
+    <input type="text" id="d1">
+
+    <label>From:</label>
+    <select id="from">
+        <option value="d">Decimal number</option>
+        <option value="b">Binary number</option>
+        <option value="o">Octal number</option>
+        <option value="h">Hexadecimal number</option> 
+    </select>
+
+    <label>To:</label>
+    <select id="to">
+        <option value="d">Decimal number</option>
+        <option value="b">Binary number</option>
+        <option value="o">Octal number</option>
+        <option value="h">Hexadecimal number</option>
+    </select>
+
+    <button type="button" onclick="con()">Convert</button>
+
+    <label>Result:</label>
+    <input type="text" id="res">
+
+</div>
+
+<script>
+function con(){
+    let num= document.getElementById("d1").value.trim()
+    let userfromipt=document.getElementById("from").value
+    let usertoip=document.getElementById("to").value
+
+    let result 
+    let dec_num
+
+    if(userfromipt==="b"){
+        dec_num=parseInt(num,2)
+    }
+    else if(userfromipt==="o"){
+        dec_num=parseInt(num, 8)
+    }
+    else if(userfromipt==="d"){
+       dec_num=parseInt(num, 10)
+    }
+    else{
+        dec_num=parseInt(num, 16)
+    }
+
+    if(usertoip==="b"){
+        result=dec_num.toString(2)
+    }
+    else if(usertoip==="o"){
+        result=dec_num.toString(8)
+    }
+    else if(usertoip==="d"){
+        result=dec_num.toString(10)
+    }
+    else{
+        result=dec_num.toString(16)
+    }
+
+    document.getElementById("res").value=result
+}
+</script>
+
+</body>
+</html>
